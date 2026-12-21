@@ -1,4 +1,16 @@
 
+/* =================================
+   FRAME & FLAVOUR
+   PREMIUM CINEMATIC WEBSITE
+================================= */
+
+:root {
+  --bg: #050505;
+  --white: #f5f5f5;
+  --grey: #999999;
+  --silver: #bcbcbc;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -6,97 +18,226 @@
 }
 
 html {
-  background: #050505;
+  background: var(--bg);
+  color-scheme: dark;
   scroll-behavior: smooth;
+  width: 100%;
 }
 
 body {
-  background: #050505;
-  color: #f5f5f5;
-  font-family: Arial, sans-serif;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow-x: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.navbar {
+#experience {
+  position: relative;
   width: 100%;
-  padding: 28px 7%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  padding: clamp(20px, 3vw, 38px) 7%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  position: absolute;
-  top: 0;
-  z-index: 10;
 }
 
 .logo {
-  font-size: 27px;
+  font-size: clamp(22px, 3vw, 32px);
   font-weight: 900;
   letter-spacing: -2px;
 }
 
 .logo span {
-  color: #aaa;
+  color: var(--silver);
 }
 
 .nav-text,
 .menu {
-  font-size: 10px;
+  font-size: clamp(8px, 1vw, 11px);
   letter-spacing: 2px;
-  color: #999;
+  color: var(--grey);
 }
 
+/* HERO SECTION */
+
 .hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 100px 20px 50px;
+  padding: 110px 20px 80px;
+
   background:
-    radial-gradient(ellipse at center, #222 0%, #0b0b0b 42%, #050505 75%);
+    radial-gradient(
+      ellipse at 50% 45%,
+      #242424 0%,
+      #111111 38%,
+      #080808 65%,
+      #050505 100%
+    );
 }
 
 .eyebrow {
-  font-size: 10px;
-  letter-spacing: 5px;
-  color: #999;
+  color: var(--grey);
+  font-size: clamp(9px, 1vw, 12px);
+  letter-spacing: clamp(2px, 0.5vw, 5px);
   margin-bottom: 25px;
 }
 
 .hero h1 {
-  font-size: clamp(55px, 12vw, 145px);
-  line-height: .83;
-  letter-spacing: -8px;
+  font-size: clamp(48px, 12vw, 160px);
+  line-height: 0.83;
+  letter-spacing: clamp(-9px, -0.6vw, -3px);
   font-weight: 900;
 }
 
 .hero h1 span {
-  color: #888;
+  color: #888888;
 }
 
 .sub {
   margin-top: 35px;
-  font-size: 11px;
+  color: #aaaaaa;
+  font-size: clamp(9px, 1vw, 12px);
   line-height: 2;
-  letter-spacing: 3px;
-  color: #aaa;
+  letter-spacing: clamp(1px, 0.3vw, 3px);
 }
 
 .scroll {
   position: absolute;
   bottom: 35px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #888888;
   font-size: 10px;
   letter-spacing: 3px;
-  color: #888;
+  animation: scrollHint 2s infinite ease-in-out;
 }
 
-@media (max-width: 600px) {
+/* SCROLL INDICATOR */
+
+@keyframes scrollHint {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+/* TABLET */
+
+@media (min-width: 600px) and (max-width: 1024px) {
+  .hero {
+    padding-left: 35px;
+    padding-right: 35px;
+  }
+
+  .hero h1 {
+    font-size: clamp(85px, 13vw, 125px);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 599px) {
+  .navbar {
+    padding: 22px 6%;
+  }
+
   .nav-text {
     display: none;
   }
 
+  .logo {
+    font-size: 25px;
+  }
+
+  .hero {
+    padding: 100px 15px 70px;
+  }
+
   .hero h1 {
+    font-size: clamp(46px, 13vw, 78px);
     letter-spacing: -4px;
   }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .sub {
+    font-size: 9px;
+    margin-top: 28px;
+    letter-spacing: 2px;
+  }
+
+  .scroll {
+    bottom: 25px;
+    font-size: 9px;
+  }
 }
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 43px;
+    letter-spacing: -3px;
+  }
+
+  .sub {
+    font-size: 8px;
+  }
+}
+
+/* LARGE DESKTOP */
+
+@media (min-width: 1440px) {
+  .hero h1 {
+    font-size: 175px;
+  }
+
+  .navbar {
+    padding-left: 9%;
+    padding-right: 9%;
+  }
+}
+
+/* REDUCE MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
