@@ -1,68 +1,86 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
   const phone = document.querySelector(".phone");
   const gimbal = document.querySelector(".gimbal");
   const recording = document.querySelector(".recording");
   const equipment = document.querySelector(".equipment");
 
-  if (!phone || !gimbal || !recording || !equipment) return;
+  if (!phone || !gimbal || !recording || !equipment) {
+    return;
+  }
 
-  // Stop the phone's CSS floating animation
-  phone.style.animation = "none";
+  let ticking = false;
 
-  // Initial positions
-  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger);
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
 
-    gsap.set(phone, {
-      y: -160,
-      rotation: -14,
-      scale: 1
-    });
+  function updateAnimation() {
+    const rect = equipment.getBoundingClientRect();
 
-    gsap.set(gimbal, {
-      opacity: 0,
-      y: 100
-    });
+    const totalScroll = rect.height - window.innerHeight;
 
-    gsap.set(recording, {
-      opacity: 0
-    });
+    const travelled = clamp(
+      -rect.top,
+      0,
+      Math.max(totalScroll, 1)
+    );
 
-    const animation = gsap.timeline({
-      scrollTrigger: {
-        trigger: equipment,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 1
-      }
-    });
+    const progress = travelled / Math.max(totalScroll, 1);
 
-    // Phone drops into position
-    animation.to(phone, {
-      y: 0,
-      rotation: 0,
-      duration: 3
-    });
+    // Phone drops into the scene
+    const phoneProgress = clamp(progress / 0.38, 0, 1);
+
+    const phoneY = -window.innerHeight * (1 - phoneProgress);
+
+    const rotation = -16 * (1 - phoneProgress);
+
+    phone.style.setProperty("--phone-y", `${phoneY}px`);
+    phone.style.setProperty("--phone-rotation", `${rotation}deg`);
 
     // Gimbal appears
-    animation.to(gimbal, {
-      opacity: 1,
-      y: 0,
-      duration: 2
-    });
+    const gimbalProgress = clamp(
+      (progress - 0.25) / 0.30,
+      0,
+      1
+    );
 
-    // Phone attaches to the gimbal
-    animation.to(phone, {
-      y: 45,
-      scale: 0.92,
-      duration: 2
-    });
+    const gimbalY = 100 * (1 - gimbalProgress);
+
+    gimbal.style.setProperty("--gimbal-y", `${gimbalY}px`);
+    gimbal.style.setProperty(
+      "--gimbal-opacity",
+      gimbalProgress
+    );
 
     // Recording starts
-    animation.to(recording, {
-      opacity: 1,
-      duration: 1
-    });
+    const recordProgress = clamp(
+      (progress - 0.65) / 0.18,
+      0,
+      1
+    );
+
+    recording.style.setProperty(
+      "--record-opacity",
+      recordProgress
+    );
+
+    ticking = false;
   }
-});
+
+  function requestUpdate() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateAnimation);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener("scroll", requestUpdate, {
+    passive: true
+  });
+
+  window.addEventListener("resize", requestUpdate);
+
+  updateAnimation();
+})();
+
